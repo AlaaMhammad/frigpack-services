@@ -1,0 +1,22 @@
+import { Privacy } from './components/Privacy';
+import logo from 'figma:asset/9ca67a1c4eb723ee087bc3a0de1fa7fb75857dca.png';
+
+// تحديث أيقونة التطبيق
+if (typeof document !== 'undefined') {
+  // تحديث عنوان الصفحة
+  document.title = 'FRIGPACK SERVICES - سياسة الخصوصية';
+  
+  // إزالة الأيقونات القديمة
+  const oldLinks = document.querySelectorAll("link[rel*='icon']");
+  oldLinks.forEach(link => link.remove());
+  
+  // إضافة الأيقونة الجديدة
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.href = logo;
+  document.head.appendChild(link);
+}
+
+export default function App() {
+  return <Privacy onBack={() => window.history.back()} />;
+}
